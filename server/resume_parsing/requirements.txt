@@ -1,0 +1,5 @@
+pydantic>=2.0
+pdfplumber
+python-docx
+google-genai
+python-dotenv
