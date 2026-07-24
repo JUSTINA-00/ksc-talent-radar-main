@@ -64,6 +64,7 @@ const CompanyCard = memo(function CompanyCard({
             <Field value={c.yoy_growth_rate} /> YoY
           </span>
         </div>
+
       </dl>
       <ArrowRight className="absolute bottom-3 right-3 h-4 w-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-[#2563eb]" />
     </button>
@@ -113,23 +114,29 @@ function Index() {
             Your strategic edge for campus placements
           </p>
           <div className="relative mt-6 max-w-xl">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search companies..."
-              className="pl-9 pr-9 h-11"
-            />
-            {q && (
-              <button
-                aria-label="Clear"
-                onClick={() => setQ("")}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:bg-secondary"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
+  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+  <Input
+    value={q}
+    onChange={(e) => setQ(e.target.value)}
+    placeholder="Search companies..."
+    className="pl-9 pr-9 h-11"
+  />
+  {q && (
+    <button
+      aria-label="Clear"
+      onClick={() => setQ("")}
+      className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:bg-secondary"
+    >
+      <X className="h-4 w-4" />
+    </button>
+  )}
+</div>
+
+<div className="mt-6">
+  <Button onClick={() => navigate({ to: "/profile" })}>
+    Build Your Profile
+  </Button>
+</div>
         </div>
       </header>
 
