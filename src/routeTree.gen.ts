@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TalentCheckRouteImport } from './routes/talent-check'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CompanyIndexRouteImport } from './routes/company.index'
 import { Route as CompanySkillsRouteImport } from './routes/company.skills'
 import { Route as CompanyIntelligenceRouteImport } from './routes/company.intelligence'
 
+const TalentCheckRoute = TalentCheckRouteImport.update({
+  id: '/talent-check',
+  path: '/talent-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CompanyRoute = CompanyRouteImport.update({
   id: '/company',
   path: '/company',
@@ -44,12 +50,14 @@ const CompanyIntelligenceRoute = CompanyIntelligenceRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/company': typeof CompanyRouteWithChildren
+  '/talent-check': typeof TalentCheckRoute
   '/company/intelligence': typeof CompanyIntelligenceRoute
   '/company/skills': typeof CompanySkillsRoute
   '/company/': typeof CompanyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/talent-check': typeof TalentCheckRoute
   '/company/intelligence': typeof CompanyIntelligenceRoute
   '/company/skills': typeof CompanySkillsRoute
   '/company': typeof CompanyIndexRoute
@@ -58,6 +66,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/company': typeof CompanyRouteWithChildren
+  '/talent-check': typeof TalentCheckRoute
   '/company/intelligence': typeof CompanyIntelligenceRoute
   '/company/skills': typeof CompanySkillsRoute
   '/company/': typeof CompanyIndexRoute
@@ -67,15 +76,22 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/company'
+    | '/talent-check'
     | '/company/intelligence'
     | '/company/skills'
     | '/company/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/company/intelligence' | '/company/skills' | '/company'
+  to:
+    | '/'
+    | '/talent-check'
+    | '/company/intelligence'
+    | '/company/skills'
+    | '/company'
   id:
     | '__root__'
     | '/'
     | '/company'
+    | '/talent-check'
     | '/company/intelligence'
     | '/company/skills'
     | '/company/'
@@ -84,10 +100,18 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CompanyRoute: typeof CompanyRouteWithChildren
+  TalentCheckRoute: typeof TalentCheckRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/talent-check': {
+      id: '/talent-check'
+      path: '/talent-check'
+      fullPath: '/talent-check'
+      preLoaderRoute: typeof TalentCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/company': {
       id: '/company'
       path: '/company'
@@ -144,6 +168,7 @@ const CompanyRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CompanyRoute: CompanyRouteWithChildren,
+  TalentCheckRoute: TalentCheckRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
