@@ -1,6 +1,6 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useMemo, useState, memo } from "react";
-import { MapPin, Users, TrendingUp, TrendingDown, ArrowRight, Search, X } from "lucide-react";
+import { MapPin, Users, TrendingUp, TrendingDown, ArrowRight, Search, X, Target} from "lucide-react";
 import { normalizeCompanySummary, CATEGORY_COLOR, isNullish, type CompanySummary } from "@/lib/companyData";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { useCompany } from "@/context/CompanyContext";
@@ -104,8 +104,13 @@ function Index() {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
-            KITS · INTELLIGENCE PLATFORM
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
+              KITS · INTELLIGENCE PLATFORM
+            </div>
+            <Link to="/skill-match" className="inline-flex items-center gap-1.5 rounded-full border border-[#2563eb]/30 bg-[#eff6ff] px-3 py-1.5 text-xs font-medium text-[#2563eb] hover:bg-[#2563eb] hover:text-white">
+              <Target className="h-3.5 w-3.5" /> Skill Match
+            </Link>
           </div>
           <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             {COLLEGE} Companies Research & Placement Analytics Portal

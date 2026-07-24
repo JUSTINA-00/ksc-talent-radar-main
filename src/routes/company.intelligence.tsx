@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, memo } from "react";
 import { ExternalLink, Linkedin } from "lucide-react";
 import { useCompany } from "@/context/CompanyContext";
@@ -191,6 +191,9 @@ function CompanyIntelligence() {
                 </a>
               </Button>
             )}
+            <Button asChild size="sm" variant="secondary">
+              <Link to="/talent-check">Talent Check</Link>
+            </Button>
           </div>
         </div>
         <div

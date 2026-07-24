@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Building2, GraduationCap, ArrowLeft } from "lucide-react";
+import { Building2, GraduationCap, ArrowLeft, Sparkles } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
   SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem,
@@ -8,6 +8,7 @@ import {
 const items = [
   { title: "Company Intelligence", url: "/company/intelligence", icon: Building2 },
   { title: "Skill Intelligence", url: "/company/skills", icon: GraduationCap },
+  { title: "Talent Check", url: "/talent-check", icon: Sparkles },
 ];
 
 export function AppSidebar() {

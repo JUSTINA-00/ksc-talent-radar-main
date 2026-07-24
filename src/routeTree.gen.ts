@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TalentCheckRouteImport } from './routes/talent-check'
+import { Route as SkillMatchRouteImport } from './routes/skill-match'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as IndexRouteImport } from './routes/index'
@@ -20,6 +21,11 @@ import { Route as CompanyIntelligenceRouteImport } from './routes/company.intell
 const TalentCheckRoute = TalentCheckRouteImport.update({
   id: '/talent-check',
   path: '/talent-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillMatchRoute = SkillMatchRouteImport.update({
+  id: '/skill-match',
+  path: '/skill-match',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileRoute = ProfileRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/company': typeof CompanyRouteWithChildren
   '/profile': typeof ProfileRoute
+  '/skill-match': typeof SkillMatchRoute
   '/talent-check': typeof TalentCheckRoute
   '/company/intelligence': typeof CompanyIntelligenceRoute
   '/company/skills': typeof CompanySkillsRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/profile': typeof ProfileRoute
+  '/skill-match': typeof SkillMatchRoute
   '/talent-check': typeof TalentCheckRoute
   '/company/intelligence': typeof CompanyIntelligenceRoute
   '/company/skills': typeof CompanySkillsRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/company': typeof CompanyRouteWithChildren
   '/profile': typeof ProfileRoute
+  '/skill-match': typeof SkillMatchRoute
   '/talent-check': typeof TalentCheckRoute
   '/company/intelligence': typeof CompanyIntelligenceRoute
   '/company/skills': typeof CompanySkillsRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
     | '/'
     | '/company'
     | '/profile'
+    | '/skill-match'
     | '/talent-check'
     | '/company/intelligence'
     | '/company/skills'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/profile'
+    | '/skill-match'
     | '/talent-check'
     | '/company/intelligence'
     | '/company/skills'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
     | '/'
     | '/company'
     | '/profile'
+    | '/skill-match'
     | '/talent-check'
     | '/company/intelligence'
     | '/company/skills'
@@ -113,6 +125,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CompanyRoute: typeof CompanyRouteWithChildren
   ProfileRoute: typeof ProfileRoute
+  SkillMatchRoute: typeof SkillMatchRoute
   TalentCheckRoute: typeof TalentCheckRoute
 }
 
@@ -123,6 +136,13 @@ declare module '@tanstack/react-router' {
       path: '/talent-check'
       fullPath: '/talent-check'
       preLoaderRoute: typeof TalentCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skill-match': {
+      id: '/skill-match'
+      path: '/skill-match'
+      fullPath: '/skill-match'
+      preLoaderRoute: typeof SkillMatchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
@@ -189,6 +209,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CompanyRoute: CompanyRouteWithChildren,
   ProfileRoute: ProfileRoute,
+  SkillMatchRoute: SkillMatchRoute,
   TalentCheckRoute: TalentCheckRoute,
 }
 export const routeTree = rootRouteImport
