@@ -5,6 +5,8 @@ import type { TalentCheckResult } from "@/shared/schema";
 interface ReadinessScoreCardProps {
   readinessScore: number;
   result?: TalentCheckResult;
+  strongAreas?: string[];
+  improvementAreas?: string[];
 }
 
 function getScoreTone(score: number) {
@@ -34,7 +36,7 @@ function getScoreTone(score: number) {
   };
 }
 
-export function ReadinessScoreCard({ readinessScore, result }: ReadinessScoreCardProps) {
+export function ReadinessScoreCard({ readinessScore, result, strongAreas = [], improvementAreas = [] }: ReadinessScoreCardProps) {
   const tone = getScoreTone(readinessScore);
   const radius = 46;
   const circumference = 2 * Math.PI * radius;
@@ -83,6 +85,42 @@ export function ReadinessScoreCard({ readinessScore, result }: ReadinessScoreCar
                 {result?.generated_at ? `Generated ${new Date(result.generated_at).toLocaleDateString()}` : "Ready for review"}
               </div>
             </div>
+          </div>
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="rounded-lg border border-border bg-background/70 p-4">
+            <div className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              Strong Areas
+            </div>
+            {strongAreas.length > 0 ? (
+              <ul className="space-y-2 text-sm text-foreground">
+                {strongAreas.map((area) => (
+                  <li key={area} className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" /> {area}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-muted-foreground">No strong areas identified yet.</p>
+            )}
+          </div>
+
+          <div className="rounded-lg border border-border bg-background/70 p-4">
+            <div className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              Improvement Areas
+            </div>
+            {improvementAreas.length > 0 ? (
+              <ul className="space-y-2 text-sm text-foreground">
+                {improvementAreas.map((area) => (
+                  <li key={area} className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-amber-500" /> {area}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-muted-foreground">No growth areas identified yet.</p>
+            )}
           </div>
         </div>
       </CardContent>
